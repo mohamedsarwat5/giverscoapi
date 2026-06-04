@@ -1,8 +1,11 @@
 const express = require("express");
 const mongoose = require("mongoose");
 const app = express();
+const cors = require("cors");
 
 app.use(express.json());
+app.use(cors());
+
 const productSchema = new mongoose.Schema({
   image: String,
   category: String,
