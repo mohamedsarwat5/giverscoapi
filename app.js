@@ -23,6 +23,17 @@ app.get("/products", async (request, response) => {
   }
 });
 
+app.delete("/products/:id", async (request, response) => {
+  const {id} = request.params;
+  try {
+   const deletedProducts= await Product.findByIdAndDelete(id)
+   response.status(200).json({message:"deleted successfully"})
+  } catch (error) {
+    console.log("error",error)
+    response.status(500).json({message:"error deleteing"})
+  }
+});
+
 mongoose
   .connect(
     "mongodb+srv://mohamedelsayed5897_db_user:MOha10JOker10@giverscocluster.pvnt6td.mongodb.net/?appName=giverscoCluster",
